@@ -3,6 +3,8 @@
 ## Fixed
 
 - Corrected the Boomerang Lingering Time and Range caps to 8.
+- Corrected the Quad Cylinder Clip Size cap to 16.
+- Replaced overestimated upgrade caps with per-item maxima observed in the supplied save; unknown tweaks are preserved.
 - Synchronizes each item's remaining slot count so purchased plus allocated slots equal the sum of final tweak levels.
 - Added lossless support for a BoolProperty tag variant found in newer saves.
 
