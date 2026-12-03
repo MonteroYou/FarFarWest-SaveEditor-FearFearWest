@@ -133,8 +133,9 @@ def preset_stack_items(props):
 UPGRADE_CAPS = {
     "itemHero":        {"jokerUpgradeJumpHeight": 10, "jokerUpgradeHeroSpeed": 10,
                         "jokerUpgradeSpellCooldownReduction": 10, "jokerUpgradeHeal": 10},
-    "itemBoomerang":   {"jokerUpgradeBoomerangRange": 10, "jokerUpgradeBoomerangLingeringTime": 10,
-                        "jokerUpgradeDrawSpeed": 10, "jokerUpgradeLifesteal_Lower": 10},
+    "itemBoomerang":   {"jokerUpgradeDamage": 8, "jokerUpgradeBoomerangRange": 8,
+                        "jokerUpgradeBoomerangLingeringTime": 8, "jokerUpgradeDrawSpeed": 3,
+                        "jokerUpgradeLifesteal": 5, "jokerUpgradeLifesteal_Lower": 5},
     "itemQuadCylinder":{"jokerUpgradeFireRate": 10, "jokerUpgradeClipSize": 10},
     "itemBow":         {"jokerUpgradeBendSpeed": 16, "jokerUpgradeDrawSpeed": 16,
                         "jokerUpgradeTotalAmmoBagB": 16, "jokerUpgradeDamage": 16},
@@ -154,6 +155,7 @@ def preset_max_upgrades(props):
     ups = _find(props, "itemsUpgrades")
     if not ups:
         return "itemsUpgrades not found"
+    inventory = {name: amount for name, amount in _inventory_entries(props)}
     n = 0
     for item in ups["value"]["items"]:
         item_name = str(item["key"])
@@ -165,6 +167,10 @@ def preset_max_upgrades(props):
             cap = caps.get(str(tw["key"]), max(int(tw.get("value", 0)), 16))
             tw["value"] = cap
             n += 1
+        slot_amount = inventory.get(f"upgradeSlot{item_name}")
+        if slot_amount is not None:
+            allocated = sum(int(tw.get("value", 0)) for tw in tweaks_p["value"]["items"])
+            slot_amount["value"] = allocated
     return I18N.t("msg_maxed_upgrades", n=n)
 
 
