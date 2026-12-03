@@ -168,9 +168,10 @@ def preset_max_upgrades(props):
             tw["value"] = cap
             n += 1
         slot_amount = inventory.get(f"upgradeSlot{item_name}")
-        if slot_amount is not None:
+        purchased_amount = inventory.get(f"purchasedUpgradeSlot{item_name}")
+        if slot_amount is not None and purchased_amount is not None:
             allocated = sum(int(tw.get("value", 0)) for tw in tweaks_p["value"]["items"])
-            slot_amount["value"] = allocated
+            slot_amount["value"] = max(0, allocated - int(purchased_amount["value"]))
     return I18N.t("msg_maxed_upgrades", n=n)
 
 

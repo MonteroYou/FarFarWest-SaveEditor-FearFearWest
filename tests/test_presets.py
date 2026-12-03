@@ -34,6 +34,10 @@ class PresetTests(unittest.TestCase):
                         {"_name": "name_1", "value": "upgradeSlotitemBoomerang"},
                         slot_amount,
                     ],
+                    [
+                        {"_name": "name_2", "value": "purchasedUpgradeSlotitemBoomerang"},
+                        {"_name": "amount_2", "value": 8},
+                    ],
                 ],
             },
         ]
@@ -41,7 +45,8 @@ class PresetTests(unittest.TestCase):
         preset_max_upgrades(props)
 
         self.assertEqual([tweak["value"] for tweak in tweaks], [8, 5, 3, 8, 8])
-        self.assertEqual(slot_amount["value"], 32)
+        self.assertEqual(slot_amount["value"], 24)
+        self.assertEqual(slot_amount["value"] + 8, sum(tweak["value"] for tweak in tweaks))
 
 
 class GvasBoolPropertyTests(unittest.TestCase):

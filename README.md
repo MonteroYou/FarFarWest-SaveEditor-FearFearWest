@@ -8,7 +8,7 @@ Save editor for **Far Far West**, updated for the **Fear Fear West** game update
 
 ## v11.5 — Upgrade Caps and Save Compatibility
 
-The **Max Item Upgrades** preset applies across the Hero and all owned weapons, and sets each allocated-point counter to the sum of that item's final upgrade levels. Boomerang Lingering Time and Range use their in-game cap of **8**. The parser also preserves a BoolProperty tag variant found in newer saves so they can be opened and saved without changing those bytes.
+The **Max Item Upgrades** preset applies across the Hero and all owned weapons. It synchronizes remaining slot counts so purchased plus allocated slots equal the sum of the item's final upgrade levels. Boomerang Lingering Time and Range use their in-game cap of **8**. The parser also preserves a BoolProperty tag variant found in newer saves so they can be opened and saved without changing those bytes.
 
 ## v11.4 — Multi-Account Save Compatibility
 
@@ -51,7 +51,7 @@ The **Currencies** page edits existing, game-created currency records, including
 ### Other edits
 
 - Frost and Cactus magic progression, using existing `itemIce` and `itemCactus` XP records
-- Existing inventory, upgrade, Joker, challenge and preset features; Max Item Upgrades covers the Hero and all owned weapons and sets allocated-point totals from final upgrade levels
+- Existing inventory, upgrade, Joker, challenge and preset features; Max Item Upgrades covers the Hero and all owned weapons and synchronizes their slot counts with final upgrade levels
 - FFWT CRC32 checksum validation and recalculation to prevent the corrupted-save rollback fixed in v10
 - Save backups and write verification
 
@@ -87,7 +87,7 @@ Report bugs through [GitHub Issues](https://github.com/MonteroYou/FarFarWest-Sav
 
 ## Version history
 
-- **v11.5 — Upgrade caps and save compatibility:** Corrected Boomerang Lingering Time and Range caps to 8, sets allocated-point totals to the sum of final upgrade levels, and adds lossless support for a BoolProperty tag variant in newer saves.
+- **v11.5 — Upgrade caps and save compatibility:** Corrected Boomerang Lingering Time and Range caps to 8, synchronizes slot counts without double-counting purchased slots, and adds lossless support for a BoolProperty tag variant in newer saves.
 - **v11.4 — Multi-account compatibility:** Recognizes matching per-save identifiers in FFWT v2 footers and four-byte trailers; preserves checksum validation and older format support.
 - **v11.1 — Updated save format:** Added initial FFWT v2/trailer support.
 

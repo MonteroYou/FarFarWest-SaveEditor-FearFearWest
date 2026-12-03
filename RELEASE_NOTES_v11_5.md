@@ -3,10 +3,10 @@
 ## Fixed
 
 - Corrected the Boomerang Lingering Time and Range caps to 8.
-- Sets each item's allocated-point counter to the sum of its final tweak levels.
+- Synchronizes each item's remaining slot count so purchased plus allocated slots equal the sum of final tweak levels.
 - Added lossless support for a BoolProperty tag variant found in newer saves.
 
 ## Retained
 
-- Max Item Upgrades applies across the Hero and all owned weapons and synchronizes their allocated-point totals.
+- Max Item Upgrades applies across the Hero and all owned weapons without double-counting purchased slots.
 - FFWT checksum validation, save backups and write verification.
