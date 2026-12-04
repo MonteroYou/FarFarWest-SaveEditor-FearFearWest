@@ -250,7 +250,8 @@ def _read_property(r: Reader, name: str) -> dict[str, Any]:
     meta_raw = bytes(r.b[meta_start:r.p])
     size = r.i32()
     terminator = r.u8()
-    if terminator != 0:
+    tagged_bool = type_ == "BoolProperty" and size == 0 and terminator != 0
+    if terminator != 0 and not tagged_bool:
         raise ValueError(f"expected 0 terminator for {name}, got {terminator}")
 
     value_start = r.p
@@ -269,6 +270,11 @@ def _read_property(r: Reader, name: str) -> dict[str, Any]:
         "_raw_value": _b64(raw_bytes),
     }
     _flatten_meta(p, meta)
+
+    if tagged_bool:
+        p["value"] = True
+        p["_bool_terminator"] = terminator
+        return p
 
     try:
         p["value"] = _read_value(r, type_, meta, size)
@@ -435,6 +441,12 @@ def _write_properties(w: Writer, props: list[dict[str, Any]]):
 
 def _write_property(w: Writer, p: dict[str, Any]):
     type_ = p["_type"]
+    if "_bool_terminator" in p:
+        w.fstring(type_)
+        w.write(_unb64(p["_meta_raw"]))
+        w.i32(0)
+        w.u8(p["_bool_terminator"])
+        return
     w.fstring(type_)
     value = _write_value_bytes(p)
     w.write(_unb64(p["_meta_raw"]))

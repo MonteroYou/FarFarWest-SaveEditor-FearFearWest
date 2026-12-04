@@ -127,26 +127,88 @@ def preset_stack_items(props):
     return I18N.t("msg_stacked_items", n=n)
 
 
-# Per-item upgrade caps. Conservative: pick a value that the player has
-# already reached for that key somewhere in this save, so the game accepts
-# it. For things we haven't seen we fall back to 99.
+# Per-item maximum ranks confirmed by the supplied save. Unknown tweaks keep
+# their current value rather than being raised to an unverified rank.
+COMMON_WEAPON_CAPS = {
+    "jokerUpgradeDamage": 8,
+    "jokerUpgradeLifesteal": 5,
+    "jokerUpgradeLifesteal_Lower": 5,
+    "jokerUpgradeDrawSpeed": 3,
+}
+
 UPGRADE_CAPS = {
-    "itemHero":        {"jokerUpgradeJumpHeight": 10, "jokerUpgradeHeroSpeed": 10,
-                        "jokerUpgradeSpellCooldownReduction": 10, "jokerUpgradeHeal": 10},
-    "itemBoomerang":   {"jokerUpgradeBoomerangRange": 10, "jokerUpgradeBoomerangLingeringTime": 10,
-                        "jokerUpgradeDrawSpeed": 10, "jokerUpgradeLifesteal_Lower": 10},
-    "itemQuadCylinder":{"jokerUpgradeFireRate": 10, "jokerUpgradeClipSize": 10},
-    "itemBow":         {"jokerUpgradeBendSpeed": 16, "jokerUpgradeDrawSpeed": 16,
-                        "jokerUpgradeTotalAmmoBagB": 16, "jokerUpgradeDamage": 16},
-    "itemDualRevolver":{"jokerUpgradeDrawSpeed": 16, "jokerUpgradeAccuracy": 16,
-                        "jokerUpgradeDamage": 16, "jokerUpgradeReloadSpeed": 16},
-    "itemShotgun":     {"jokerUpgradeFireRate": 16, "jokerUpgradeAccuracy": 16,
-                        "jokerUpgradeDrawSpeed": 16, "jokerUpgradeReloadSpeed": 16,
-                        "jokerUpgradeClipSize": 16, "jokerUpgradeDamage": 16},
-    "itemMinigun":     {"jokerUpgradeAccuracy": 16, "jokerUpgradeFirerateB": 16,
-                        "jokerUpgradeDamage": 16, "jokerUpgradeTotalAmmoBagC": 16,
-                        "jokerUpgradeDrawSpeed": 16},
-    "itemLongRanger":  {"jokerUpgradeFireRate": 16, "jokerUpgradeClipSize": 16},
+    "itemHero": {
+        "jokerUpgradeSpellCooldownReduction": 6, "jokerUpgradeHeroSpeed": 6,
+        "jokerUpgradeHeal": 6, "jokerUpgradeTotalAmmoBag": 16,
+        "jokerUpgradeJumpHeight": 6, "jokerUpgradeLuck": 5,
+    },
+    "itemBoomerang": {
+        **COMMON_WEAPON_CAPS,
+        "jokerUpgradeBoomerangLingeringTime": 8, "jokerUpgradeBoomerangRange": 8,
+    },
+    "itemDualRevolver": {
+        **COMMON_WEAPON_CAPS,
+        "jokerUpgradeReloadSpeed": 16, "jokerUpgradeTotalAmmoBagC": 16,
+        "jokerUpgradeFirerate": 16, "jokerUpgradeAccuracy": 5,
+    },
+    "itemLongRanger": {
+        **COMMON_WEAPON_CAPS,
+        "jokerUpgradeClipSize": 16, "jokerUpgradeReloadSpeed": 16,
+        "jokerUpgradeFirerate": 16,
+    },
+    "itemPistol": {
+        **COMMON_WEAPON_CAPS,
+        "jokerUpgradeFirerate": 16, "jokerUpgradeClipSize": 16,
+        "jokerUpgradeReloadSpeed": 16,
+    },
+    "itemBow": {
+        **COMMON_WEAPON_CAPS,
+        "jokerUpgradeFirerateC": 8, "jokerUpgradeTotalAmmoBagC": 16,
+    },
+    "itemSheriffStar": {
+        **COMMON_WEAPON_CAPS,
+        "jokerUpgradeFirerate": 16, "jokerUpgradeSherrifStarPickUpRange": 10,
+    },
+    "itemBanjo": {
+        **COMMON_WEAPON_CAPS,
+        "jokerUpgradeFirerateB": 8, "jokerUpgradeWeaponMeleeRange": 10,
+        "jokerUpgradeChordCapacity": 5,
+    },
+    "itemQuadCylinder": {
+        **COMMON_WEAPON_CAPS,
+        "jokerUpgradeFirerate": 16, "jokerUpgradeClipSize": 16,
+        "jokerUpgradeReloadSpeed": 16, "jokerUpgradeAccuracy": 5,
+    },
+    "itemMinigun": {
+        **COMMON_WEAPON_CAPS,
+        "jokerUpgradeFirerateB": 8, "jokerUpgradeTotalAmmoBagC": 16,
+        "jokerUpgradeAccuracy": 5,
+    },
+    "itemShotgun": {
+        **COMMON_WEAPON_CAPS,
+        "jokerUpgradeFirerate": 16, "jokerUpgradeClipSize": 16,
+        "jokerUpgradeReloadSpeed": 16, "jokerUpgradeAccuracy": 5,
+    },
+    "itemWinchester": {
+        **COMMON_WEAPON_CAPS,
+        "jokerUpgradeFirerate": 16, "jokerUpgradeClipSize": 16,
+        "jokerUpgradeReloadSpeed": 16,
+    },
+    "itemKnuckles": {
+        **COMMON_WEAPON_CAPS,
+        "jokerUpgradeFirerateB": 8, "jokerUpgradeWeaponMeleeRange": 10,
+        "jokerUpgradeChargingSpeed": 4,
+    },
+    "itemLasso": {
+        **COMMON_WEAPON_CAPS,
+        "jokerUpgradeFirerateB": 8, "jokerUpgradeWeaponMeleeRange": 10,
+        "jokerUpgradeChargingSpeed": 4,
+    },
+    "itemJetpack": {
+        **COMMON_WEAPON_CAPS,
+        "jokerUpgradeJetpackFlightDuration": 10, "jokerUpgradeJetpackForce": 10,
+        "jokerUpgradeJetpackFuel": 12,
+    },
 }
 
 
@@ -154,6 +216,7 @@ def preset_max_upgrades(props):
     ups = _find(props, "itemsUpgrades")
     if not ups:
         return "itemsUpgrades not found"
+    inventory = {name: amount for name, amount in _inventory_entries(props)}
     n = 0
     for item in ups["value"]["items"]:
         item_name = str(item["key"])
@@ -162,9 +225,14 @@ def preset_max_upgrades(props):
             continue
         caps = UPGRADE_CAPS.get(item_name, {})
         for tw in tweaks_p["value"]["items"]:
-            cap = caps.get(str(tw["key"]), max(int(tw.get("value", 0)), 16))
+            cap = caps.get(str(tw["key"]), int(tw.get("value", 0)))
             tw["value"] = cap
             n += 1
+        slot_amount = inventory.get(f"upgradeSlot{item_name}")
+        purchased_amount = inventory.get(f"purchasedUpgradeSlot{item_name}")
+        if slot_amount is not None and purchased_amount is not None:
+            allocated = sum(int(tw.get("value", 0)) for tw in tweaks_p["value"]["items"])
+            slot_amount["value"] = max(0, allocated - int(purchased_amount["value"]))
     return I18N.t("msg_maxed_upgrades", n=n)
 
 

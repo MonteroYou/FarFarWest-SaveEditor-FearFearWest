@@ -6,7 +6,11 @@ Save editor for **Far Far West**, updated for the **Fear Fear West** game update
 
 **[Download the latest release](https://github.com/MonteroYou/FarFarWest-SaveEditor-FearFearWest/releases/latest)** and download the newest ZIP under **Assets**. Extract the ZIP before running the editor; do not run the launcher from inside the ZIP.
 
-## v11.4 — Multi-account save compatibility
+## v11.5 — Upgrade Caps and Save Compatibility
+
+The **Max Item Upgrades** preset applies save-confirmed maxima across the Hero and all owned weapons. It synchronizes remaining slot counts so purchased plus allocated slots equal the sum of the item's final upgrade levels. Boomerang Lingering Time and Range use their in-game cap of **8**. Unknown tweak types are left unchanged until their limits are verified. The parser also preserves a BoolProperty tag variant found in newer saves so they can be opened and saved without changing those bytes.
+
+## v11.4 — Multi-Account Save Compatibility
 
 **Updated save support:** v11.4 fixes the save-envelope and FFWT validation errors reported by players whose newer saves have different per-save identifiers. Instead of assuming one fixed marker, the editor checks the relationship between the internal FFWT v2 footer and the four-byte external trailer and preserves both when writing. Older FFWT v1 saves remain supported.
 
@@ -47,7 +51,7 @@ The **Currencies** page edits existing, game-created currency records, including
 ### Other edits
 
 - Frost and Cactus magic progression, using existing `itemIce` and `itemCactus` XP records
-- Existing inventory, upgrade, Joker, challenge and preset features
+- Existing inventory, upgrade, Joker, challenge and preset features; Max Item Upgrades covers the Hero and all owned weapons and synchronizes their slot counts with final upgrade levels
 - FFWT CRC32 checksum validation and recalculation to prevent the corrupted-save rollback fixed in v10
 - Save backups and write verification
 
@@ -83,6 +87,7 @@ Report bugs through [GitHub Issues](https://github.com/MonteroYou/FarFarWest-Sav
 
 ## Version history
 
+- **v11.5 — Upgrade caps and save compatibility:** Uses save-confirmed per-item maxima, corrects Boomerang Lingering Time and Range to 8, synchronizes slot counts without double-counting purchased slots, and adds lossless support for a BoolProperty tag variant in newer saves.
 - **v11.4 — Multi-account compatibility:** Recognizes matching per-save identifiers in FFWT v2 footers and four-byte trailers; preserves checksum validation and older format support.
 - **v11.1 — Updated save format:** Added initial FFWT v2/trailer support.
 
