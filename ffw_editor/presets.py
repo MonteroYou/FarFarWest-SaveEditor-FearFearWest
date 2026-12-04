@@ -2,12 +2,13 @@
 Preset transformations for FarFarWest saves.
 
 Each preset operates on the parsed `playerProgress` struct (a list of
-property dicts as produced by GvasFile.parse). Presets only *modify in
-place* — they don't add new inventory entries (which would need cloned
-metadata) — so they can only toggle / max things the player already has.
+properties as produced by GvasFile.parse). Most presets modify existing
+records in place; the fish preset can add known entries by cloning
+metadata from a game-created inventory record.
 """
 from __future__ import annotations
 
+import copy
 from dataclasses import dataclass
 from typing import Any, Callable
 from .i18n import I18N
@@ -125,6 +126,96 @@ def preset_stack_items(props):
         amt["value"] = 99_999
         n += 1
     return I18N.t("msg_stacked_items", n=n)
+
+
+UNIQUE_FISH = (
+    "fishCanCrab_unique",
+    "fishHorseshoeCrab_unique",
+    "fishLanternMonkfish_unique",
+    "fishLarvaFish_unique",
+    "fishLavaFish_unique",
+    "fishLionfish_unique",
+    "fishMammothFish_unique",
+    "fishOctupusMushroom_unique",
+    "fishRibbonfish_unique",
+)
+
+MAIN_FISH = (
+    "fishAngelFish",
+    "fishGoldFish",
+    "fishSwordfish",
+    "fishPufferfish",
+    "fishShark",
+)
+FISH_RARITIES = ("classic", "fine", "prime", "mythic", "legendary", "shiny")
+REGULAR_FISH = tuple(
+    f"{species}_{rarity}" for species in MAIN_FISH for rarity in FISH_RARITIES
+)
+FISH_NAME_ALIASES = {
+    "fishOctopus_unique": "fishOctupusMushroom_unique",
+    "fishOctupus_unique": "fishOctupusMushroom_unique",
+    "fishOctopusMushroom_unique": "fishOctupusMushroom_unique",
+}
+
+
+def preset_give_fish(props):
+    inventory = _find(props, "runtimeInventory")
+    if not inventory:
+        return I18N.t("err_fish_inventory")
+
+    entries = inventory["value"]
+    fish_records = {}
+    fish_template = None
+    inventory_template = None
+    for entry in entries:
+        name_p = next((p for p in entry if _short(p["_name"]) == "name"), None)
+        amount_p = next((p for p in entry if _short(p["_name"]) == "amount"), None)
+        if not name_p or not amount_p:
+            continue
+        if inventory_template is None:
+            inventory_template = entry
+        name = str(name_p["value"])
+        if name.startswith("fish"):
+            if fish_template is None:
+                fish_template = entry
+            fish_records[name] = (name_p, amount_p, entry)
+
+    for alias, canonical in FISH_NAME_ALIASES.items():
+        alias_record = fish_records.pop(alias, None)
+        if alias_record is None:
+            continue
+        if canonical in fish_records:
+            entries.remove(alias_record[2])
+        else:
+            alias_record[0]["value"] = canonical
+            fish_records[canonical] = alias_record
+
+    template = fish_template or inventory_template
+    if template is None:
+        return I18N.t("err_fish_inventory")
+
+    for name, (_name_p, amount_p, _entry) in fish_records.items():
+        amount_p["value"] = 5
+
+    def ensure_fish(name: str, amount: int):
+        record = fish_records.get(name)
+        if record is not None:
+            record[1]["value"] = amount
+        else:
+            entry = copy.deepcopy(template)
+            name_p = next(p for p in entry if _short(p["_name"]) == "name")
+            amount_p = next(p for p in entry if _short(p["_name"]) == "amount")
+            name_p["value"] = name
+            amount_p["value"] = amount
+            entries.append(entry)
+            fish_records[name] = (name_p, amount_p, entry)
+
+    for name in REGULAR_FISH:
+        ensure_fish(name, 5)
+    for name in UNIQUE_FISH:
+        ensure_fish(name, 5)
+
+    return I18N.t("msg_fish_stacks", regular=len(REGULAR_FISH), unique=len(UNIQUE_FISH))
 
 
 # Per-item maximum ranks confirmed by the supplied save. Unknown tweaks keep
@@ -311,6 +402,9 @@ PRESETS: list[Preset] = [
     Preset("items",        "preset_items_name",
            "preset_items_desc",
            preset_stack_items),
+    Preset("fish",         "preset_fish_name",
+           "preset_fish_desc",
+           preset_give_fish),
     Preset("challenges",   "preset_challenges_name",
            "preset_challenges_desc",
            preset_complete_challenges),

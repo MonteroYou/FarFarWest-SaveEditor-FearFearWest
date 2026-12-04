@@ -4,7 +4,11 @@ Save editor for **Far Far West**, updated for the **Fear Fear West** game update
 
 ## Download
 
-**[Download the latest release](https://github.com/MonteroYou/FarFarWest-SaveEditor-FearFearWest/releases/latest)** and download the newest ZIP under **Assets**. Extract the ZIP before running the editor; do not run the launcher from inside the ZIP.
+**[Download the latest release](https://github.com/levatanium/FarFarWest-SaveEditor-FearFearWest/releases/latest)** and download the newest ZIP under **Assets**. Extract the ZIP before running the editor; do not run the launcher from inside the ZIP.
+
+## v11.6 — Fishing Inventory
+
+The **Give All Fish** preset fills all 30 main-fish/rareness combinations and all nine map-specific unique fish to 5 each. It clones the structure of a game-created inventory entry when adding missing fish. The Octopus unique-fish ID follows the spelling used by the installed game's fish manager. The fish list is based on the [Wikily fishing reference](https://wikily.gg/far-far-west/fishing).
 
 ## v11.5 — Upgrade Caps and Save Compatibility
 
@@ -51,6 +55,7 @@ The **Currencies** page edits existing, game-created currency records, including
 ### Other edits
 
 - Frost and Cactus magic progression, using existing `itemIce` and `itemCactus` XP records
+- Give All Fish sets all 30 main-fish/rareness combinations and all nine map-specific unique fish to 5 each
 - Existing inventory, upgrade, Joker, challenge and preset features; Max Item Upgrades covers the Hero and all owned weapons and synchronizes their slot counts with final upgrade levels
 - FFWT CRC32 checksum validation and recalculation to prevent the corrupted-save rollback fixed in v10
 - Save backups and write verification
@@ -87,6 +92,7 @@ Report bugs through [GitHub Issues](https://github.com/MonteroYou/FarFarWest-Sav
 
 ## Version history
 
+- **v11.6 — Fishing inventory:** Added a preset to fill all main fish rarities and all nine unique fish; aligned the Octopus unique ID with the fish manager's spelling.
 - **v11.5 — Upgrade caps and save compatibility:** Uses save-confirmed per-item maxima, corrects Boomerang Lingering Time and Range to 8, synchronizes slot counts without double-counting purchased slots, and adds lossless support for a BoolProperty tag variant in newer saves.
 - **v11.4 — Multi-account compatibility:** Recognizes matching per-save identifiers in FFWT v2 footers and four-byte trailers; preserves checksum validation and older format support.
 - **v11.1 — Updated save format:** Added initial FFWT v2/trailer support.
