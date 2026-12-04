@@ -90,6 +90,9 @@ TRANSLATIONS = {
         "preset_items_name": "Stack Items & Ammo",
         "preset_items_desc": "Sets every non-fragment / non-prestige item to 99,999.",
         "msg_stacked_items": "Stacked {n} item entries to 99,999",
+        "preset_fish_name": "Give All Fish",
+        "preset_fish_desc": "Sets all 30 main-fish rarity entries and all nine map-specific unique fish to 5 each.",
+        "msg_fish_stacks": "Set {regular} main-fish rarity entries and {unique} unique fish entries to 5 each",
         "preset_challenges_name": "Complete All Challenges",
         "preset_challenges_desc": "Pushes every named challenge into the rewardedChallenges list.",
         "msg_challenges_rewarded": "Marked {added} challenges as rewarded ({total} total)",
@@ -104,6 +107,7 @@ TRANSLATIONS = {
         "err_upgrades_not_found": "itemsUpgrades not found",
         "err_challenges_not_found": "challenge structures not found",
         "err_title_not_found": "title field not found",
+        "err_fish_inventory": "Cannot add unique fish because runtimeInventory has no record to use as a template.",
     },
     "zh": {
         "title": "遥遥西土存档编辑器",
@@ -194,6 +198,9 @@ TRANSLATIONS = {
         "preset_items_name": "物品与弹药堆叠",
         "preset_items_desc": "将所有非碎片/非声望物品设置为 99,999。",
         "msg_stacked_items": "已将 {n} 个物品项堆叠至 99,999",
+        "preset_fish_name": "获得所有鱼",
+        "preset_fish_desc": "将 30 种主要鱼类稀有度条目和每张地图的 9 种独特鱼都设置为每种 5 条。",
+        "msg_fish_stacks": "已将 {regular} 种主要鱼类稀有度条目和 {unique} 种独特鱼都设置为每种 5 条",
         "preset_challenges_name": "完成所有挑战",
         "preset_challenges_desc": "将所有具名挑战加入已奖励列表。",
         "msg_challenges_rewarded": "已将 {added} 个挑战标记为已奖励（共 {total} 个）",
@@ -208,6 +215,7 @@ TRANSLATIONS = {
         "err_upgrades_not_found": "未找到 itemsUpgrades 字段",
         "err_challenges_not_found": "未找到挑战结构",
         "err_title_not_found": "未找到称号字段",
+        "err_fish_inventory": "无法添加独特鱼：runtimeInventory 中没有可用的记录模板。",
     },
     "ru": {
         "title": "Редактор сохранений FarFarWest",
@@ -298,6 +306,9 @@ TRANSLATIONS = {
         "preset_items_name": "Сложить предметы и патроны",
         "preset_items_desc": "Устанавливает количество предметов на 99 999.",
         "msg_stacked_items": "Установлено {n} предметов на 99 999",
+        "preset_fish_name": "Добавить всю рыбу",
+        "preset_fish_desc": "Устанавливает по 5 экземпляров для 30 вариантов основной рыбы и всех 9 уникальных рыб с карт.",
+        "msg_fish_stacks": "Для {regular} вариантов основной рыбы и {unique} уникальных рыб установлено по 5 экземпляров",
         "preset_challenges_name": "Завершить все испытания",
         "preset_challenges_desc": "Добавляет все испытания в список полученных наград.",
         "msg_challenges_rewarded": "Отмечено {added} испытаний как выполненные (всего {total})",
@@ -312,6 +323,7 @@ TRANSLATIONS = {
         "err_upgrades_not_found": "Поле itemsUpgrades не найдено",
         "err_challenges_not_found": "Структуры испытаний не найдены",
         "err_title_not_found": "Поле титула не найдено",
+        "err_fish_inventory": "Не удалось добавить уникальную рыбу: в runtimeInventory нет записи-шаблона.",
     }
 }
 
