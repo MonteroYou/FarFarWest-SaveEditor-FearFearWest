@@ -47,6 +47,7 @@ The **Currencies** page edits existing, game-created currency records, including
 ### Other edits
 
 - Frost and Cactus magic progression, using existing `itemIce` and `itemCactus` XP records
+- **Give All Fish** adds or tops up 39 supported fish entries to at least five each. Catch one supported fish in-game first so the editor can use its inventory record as a template. [Original contribution](https://github.com/MonteroYou/FarFarWest-SaveEditor-FearFearWest/pull/8)
 - Existing inventory, upgrade, Joker, challenge and preset features
 - FFWT CRC32 checksum validation and recalculation to prevent the corrupted-save rollback fixed in v10
 - Save backups and write verification
