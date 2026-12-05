@@ -1,10 +1,16 @@
 # Far Far West Save Editor — Fear Fear West
 
-Save editor for **Far Far West**, updated for **Merry Fishmas (v0.4.0.0)**. Supports Hero prestige rewards, currency editing, Frost/Cactus magic editing, and the FFWT checksum required for edited saves to load.
+Save editor for **Far Far West**, updated for **Merry Fishmas (v0.4.0.0)**. Supports the **Give All Fish** preset, Hero prestige rewards, currency editing, Frost/Cactus magic editing, and the FFWT checksum required for edited saves to load.
 
 ## Download
 
 **[Download the latest release](https://github.com/MonteroYou/FarFarWest-SaveEditor-FearFearWest/releases/latest)** and download the newest ZIP under **Assets**. Extract the ZIP before running the editor; do not run the launcher from inside the ZIP.
+
+## v11.6 — Give All Fish
+
+The **Give All Fish** preset adds missing fish and tops up all 39 supported entries to at least five each. Larger stacks keep their counts. Catch and keep one supported fish in-game before applying the preset.
+
+[Download v11.6](https://github.com/MonteroYou/FarFarWest-SaveEditor-FearFearWest/releases/tag/v11.6) · [Fishing guide](#fishing--give-all-fish)
 
 ## v11.5 — Merry Fishmas save compatibility
 
@@ -15,8 +21,6 @@ Thanks to **@x42horrific** for reporting the error, sharing the fix, and testing
 **Known limitation:** Windows drag-and-drop may produce an `OverflowError` on some systems. Use the **Open** button to select your save instead.
 
 ## Features
-
-[Jump to the fishing guide](#fishing--give-all-fish)
 
 ### Hero prestige
 
@@ -101,6 +105,7 @@ Report bugs through [GitHub Issues](https://github.com/MonteroYou/FarFarWest-Sav
 
 ## Version history
 
+- **v11.6 — Give All Fish:** Added a preset to top up 39 supported fish entries to five each. Thanks to **@levatanium** for the [original contribution](https://github.com/MonteroYou/FarFarWest-SaveEditor-FearFearWest/pull/8).
 - **v11.5 — Merry Fishmas compatibility:** Fixed the Unreal Engine 5.8 boolean format that caused `Load failed: 'value'`.
 - **v11.4 — Multi-account compatibility:** Recognizes matching per-save identifiers in FFWT v2 footers and four-byte trailers; preserves checksum validation and older format support.
 - **v11.1 — Updated save format:** Added initial FFWT v2/trailer support.
