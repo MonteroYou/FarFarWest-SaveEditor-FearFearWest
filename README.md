@@ -1,16 +1,16 @@
 # Far Far West Save Editor — Fear Fear West
 
-Save editor for **Far Far West**, updated for the **Fear Fear West** game update. Supports Hero prestige rewards, currency editing, Frost/Cactus magic editing, and the FFWT checksum required for edited saves to load.
+Save editor for **Far Far West**, updated for **Merry Fishmas (v0.4.0.0)**. Supports Hero prestige rewards, currency editing, Frost/Cactus magic editing, and the FFWT checksum required for edited saves to load.
 
 ## Download
 
 **[Download the latest release](https://github.com/MonteroYou/FarFarWest-SaveEditor-FearFearWest/releases/latest)** and download the newest ZIP under **Assets**. Extract the ZIP before running the editor; do not run the launcher from inside the ZIP.
 
-## v11.4 — Multi-account save compatibility
+## v11.5 — Merry Fishmas save compatibility
 
-**Updated save support:** v11.4 fixes the save-envelope and FFWT validation errors reported by players whose newer saves have different per-save identifiers. Instead of assuming one fixed marker, the editor checks the relationship between the internal FFWT v2 footer and the four-byte external trailer and preserves both when writing. Older FFWT v1 saves remain supported.
+**Updated save support:** v11.5 fixes the `Load failed: 'value'` error reported after the Merry Fishmas update. The editor now reads and writes the new Unreal Engine 5.8 boolean fields and still supports saves with older boolean fields and FFWT v1 and v2 footers.
 
-This fix was confirmed in-game by three testers using different saves, including the user who reported [Issue #2](https://github.com/MonteroYou/FarFarWest-SaveEditor-FearFearWest/issues/2). It does not guarantee support for future, unknown save formats.
+Thanks to **@x42horrific** for reporting the error, sharing the fix, and testing it on a live Merry Fishmas save. Regression tests cover both boolean formats, including byte-for-byte round-tripping and saving edits. [Issue #5](https://github.com/MonteroYou/FarFarWest-SaveEditor-FearFearWest/issues/5)
 
 **Known limitation:** Windows drag-and-drop may produce an `OverflowError` on some systems. Use the **Open** button to select your save instead.
 
@@ -72,7 +72,8 @@ The active file is usually named `<SteamID>.save`. **Back up your entire `SaveGa
 
 ## Troubleshooting
 
-- **Unrecognized save envelope / FFWT footer:** Update to v11.4 or newer. Select the file with **Open** rather than drag-and-drop. If it still fails, report the game version and full error text.
+- **Load failed: 'value' after Merry Fishmas:** Update to v11.5 or newer and reopen the save. If it still fails, report the game version and full error text.
+- **Unrecognized save envelope / FFWT footer:** Update to the latest editor and select the file with **Open**. If it still fails, report the game version and full error text.
 - **Game restores a backup or marks the save corrupt:** Use the latest version with FFWT CRC32 support; make sure the game was closed and you're editing the active save.
 - **Editor does not open:** Extract all files and run `py -3 save_editor_gui.py` from a Command Prompt opened in the extracted folder to see the error.
 - **Missing Crypto module:** Run `py -3 -m pip install pycryptodome`.
@@ -83,6 +84,7 @@ Report bugs through [GitHub Issues](https://github.com/MonteroYou/FarFarWest-Sav
 
 ## Version history
 
+- **v11.5 — Merry Fishmas compatibility:** Fixed the Unreal Engine 5.8 boolean format that caused `Load failed: 'value'`.
 - **v11.4 — Multi-account compatibility:** Recognizes matching per-save identifiers in FFWT v2 footers and four-byte trailers; preserves checksum validation and older format support.
 - **v11.1 — Updated save format:** Added initial FFWT v2/trailer support.
 

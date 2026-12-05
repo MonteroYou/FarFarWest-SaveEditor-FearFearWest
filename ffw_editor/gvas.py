@@ -8,7 +8,7 @@ this game are not the older stock layout of:
 
 FarFarWest serializes:
 
-    name, type, type-descriptor, int32 value_size, uint8 terminator, value
+    name, type, type-descriptor, int32 value_size, uint8 tag_flags, value
 
 The descriptor records property metadata such as struct/enum paths. We parse it
 enough to expose readable values, and preserve the raw descriptor bytes so a
@@ -21,6 +21,9 @@ import io
 import struct
 from dataclasses import dataclass, field
 from typing import Any
+
+
+BOOL_TRUE_TAG_FLAG = 0x10
 
 
 # ---------------------------------------------------------------------------
@@ -249,9 +252,10 @@ def _read_property(r: Reader, name: str) -> dict[str, Any]:
     meta = _read_type_meta(r, type_)
     meta_raw = bytes(r.b[meta_start:r.p])
     size = r.i32()
-    terminator = r.u8()
-    if terminator != 0:
-        raise ValueError(f"expected 0 terminator for {name}, got {terminator}")
+    tag_flags = r.u8()
+    bool_in_tag = type_ == "BoolProperty" and size == 0
+    if tag_flags != 0 and not (bool_in_tag and tag_flags == BOOL_TRUE_TAG_FLAG):
+        raise ValueError(f"unexpected property tag flags for {name}: {tag_flags:#04x}")
 
     value_start = r.p
     value_end = value_start + size
@@ -269,6 +273,11 @@ def _read_property(r: Reader, name: str) -> dict[str, Any]:
         "_raw_value": _b64(raw_bytes),
     }
     _flatten_meta(p, meta)
+
+    # UE 5.8 puts zero-length boolean values in the tag flags byte.
+    if bool_in_tag:
+        p["value"] = tag_flags == BOOL_TRUE_TAG_FLAG
+        return p
 
     try:
         p["value"] = _read_value(r, type_, meta, size)
@@ -436,8 +445,13 @@ def _write_properties(w: Writer, props: list[dict[str, Any]]):
 def _write_property(w: Writer, p: dict[str, Any]):
     type_ = p["_type"]
     w.fstring(type_)
-    value = _write_value_bytes(p)
     w.write(_unb64(p["_meta_raw"]))
+    if type_ == "BoolProperty" and p.get("_size") == 0:
+        w.i32(0)
+        w.u8(BOOL_TRUE_TAG_FLAG if p["value"] else 0)
+        return
+
+    value = _write_value_bytes(p)
     w.i32(len(value))
     w.u8(0)
     w.write(value)
