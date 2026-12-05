@@ -2,12 +2,12 @@
 Preset transformations for FarFarWest saves.
 
 Each preset operates on the parsed `playerProgress` struct (a list of
-property dicts as produced by GvasFile.parse). Presets only *modify in
-place* — they don't add new inventory entries (which would need cloned
-metadata) — so they can only toggle / max things the player already has.
+property dicts as produced by GvasFile.parse). Most presets modify existing
+records. The fishing preset can clone a known fish entry to add missing fish.
 """
 from __future__ import annotations
 
+from copy import deepcopy
 from dataclasses import dataclass
 from typing import Any, Callable
 from .i18n import I18N
@@ -127,6 +127,84 @@ def preset_stack_items(props):
     return I18N.t("msg_stacked_items", n=n)
 
 
+UNIQUE_FISH = (
+    "fishCanCrab_unique",
+    "fishHorseshoeCrab_unique",
+    "fishLanternMonkfish_unique",
+    "fishLarvaFish_unique",
+    "fishLavaFish_unique",
+    "fishLionfish_unique",
+    "fishMammothFish_unique",
+    "fishOctupusMushroom_unique",
+    "fishRibbonfish_unique",
+)
+
+MAIN_FISH = (
+    "fishAngelFish",
+    "fishGoldFish",
+    "fishSwordfish",
+    "fishPufferfish",
+    "fishShark",
+)
+FISH_RARITIES = ("classic", "fine", "prime", "mythic", "legendary", "shiny")
+REGULAR_FISH = tuple(
+    f"{species}_{rarity}" for species in MAIN_FISH for rarity in FISH_RARITIES
+)
+SUPPORTED_FISH = REGULAR_FISH + UNIQUE_FISH
+FISH_TARGET = 5
+
+
+def preset_give_fish(props):
+    inventory = _find(props, "runtimeInventory")
+    entries = inventory.get("value") if inventory else None
+    if not isinstance(entries, list):
+        return I18N.t("err_fish_inventory")
+
+    counts = {}
+    template = None
+    for entry in entries:
+        name = next((field for field in entry if _short(field["_name"]) == "name"), None)
+        if not name or name.get("value") not in SUPPORTED_FISH:
+            continue
+        fish_id = name["value"]
+        amount = next((field for field in entry if _short(field["_name"]) == "amount"), None)
+        if (
+            fish_id in counts
+            or name.get("_type") not in ("NameProperty", "StrProperty")
+            or not amount
+            or amount.get("_type") != "IntProperty"
+            or type(amount.get("value")) is not int
+            or not 0 <= amount["value"] <= INT32_MAX
+        ):
+            return I18N.t("err_fish_inventory")
+        counts[fish_id] = amount
+        if template is None:
+            template = entry
+
+    if template is None:
+        return I18N.t("err_fish_inventory")
+
+    added = []
+    topped_up = []
+    for fish_id in SUPPORTED_FISH:
+        amount = counts.get(fish_id)
+        if amount is None:
+            entry = deepcopy(template)
+            name = next(field for field in entry if _short(field["_name"]) == "name")
+            name["value"] = fish_id
+            name.pop("_raw_value", None)
+            amount = next(field for field in entry if _short(field["_name"]) == "amount")
+            amount["value"] = FISH_TARGET
+            added.append(entry)
+        elif amount["value"] < FISH_TARGET:
+            topped_up.append(amount)
+
+    for amount in topped_up:
+        amount["value"] = FISH_TARGET
+    entries.extend(added)
+    return I18N.t("msg_fish_stacks", added=len(added), topped_up=len(topped_up))
+
+
 # Per-item upgrade caps. Conservative: pick a value that the player has
 # already reached for that key somewhere in this save, so the game accepts
 # it. For things we haven't seen we fall back to 99.
@@ -243,6 +321,9 @@ PRESETS: list[Preset] = [
     Preset("items",        "preset_items_name",
            "preset_items_desc",
            preset_stack_items),
+    Preset("fish",          "preset_fish_name",
+           "preset_fish_desc",
+           preset_give_fish),
     Preset("challenges",   "preset_challenges_name",
            "preset_challenges_desc",
            preset_complete_challenges),
