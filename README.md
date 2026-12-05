@@ -48,7 +48,7 @@ The **Currencies** page edits existing, game-created currency records, including
 
 ### Fishing — Give All Fish
 
-**Use the code from the `main` branch to get this preset.** The v11.5 release ZIP predates the fishing feature. To get the current code, choose **Code → Download ZIP** on the repository page, extract it, and run `run_editor.bat`.
+Download the [v11.6 — Give All Fish release ZIP](https://github.com/MonteroYou/FarFarWest-SaveEditor-FearFearWest/releases/download/v11.6/FarFarWest_SaveEditor_v11_6_Give_All_Fish.zip), extract it completely, and run `run_editor.bat`.
 
 **Before you start:** Catch and keep at least one supported fish in-game. A Goldfish or Swordfish of any supported rarity works. Let the game save with that fish still in your inventory, close the game completely, and back up your `SaveGames` folder. The editor uses the existing fish record as a template for adding missing fish.
 
