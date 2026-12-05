@@ -16,6 +16,8 @@ Thanks to **@x42horrific** for reporting the error, sharing the fix, and testing
 
 ## Features
 
+[Jump to the fishing guide](#fishing--give-all-fish)
+
 ### Hero prestige
 
 The **Prestige** page adds **one Hero prestige per application**, up to Prestige 15, and requires spending all **five reward tokens** for that prestige. The supported choices follow the in-game menu:
@@ -44,10 +46,24 @@ The **Currencies** page edits existing, game-created currency records, including
 
 **Blueprints and Haunted Candles have been confirmed in actual game saves and tested in-game.** The Currencies page lists currencies present in the opened save rather than inventing arbitrary missing records. To edit Haunted Candles directly, first earn some in-game so `moneyHauntedCandle` exists in the save. The prestige reward path can create a missing XP-ticket record when needed.
 
+### Fishing — Give All Fish
+
+**Use the code from the `main` branch to get this preset.** The v11.5 release ZIP predates the fishing feature. To get the current code, choose **Code → Download ZIP** on the repository page, extract it, and run `run_editor.bat`.
+
+**Before you start:** Catch and keep at least one supported fish in-game. A Goldfish or Swordfish of any supported rarity works. Let the game save with that fish still in your inventory, close the game completely, and back up your `SaveGames` folder. The editor uses the existing fish record as a template for adding missing fish.
+
+1. Click **Open** and select the active `.save` file that contains the fish you caught.
+2. On the **Presets** page, select **Give All Fish** and click **Apply Selected**.
+3. Check the message for how many entries were added or topped up, then click **Save**.
+4. Launch the game and check your fishing inventory.
+
+The preset covers 30 combinations of Angelfish, Goldfish, Swordfish, Pufferfish, and Shark across six rarities, plus nine unique fish. It adds missing fish and tops up smaller stacks to **five each**. Larger stacks and unrelated inventory items keep their existing counts. [Original contribution by @levatanium](https://github.com/MonteroYou/FarFarWest-SaveEditor-FearFearWest/pull/8)
+
+**If the editor says it cannot add fish:** Check that you opened the latest save, that a supported fish is still in the inventory, and that the game saved after you caught it. The preset also stops if it finds duplicate or invalid supported fish records.
+
 ### Other edits
 
 - Frost and Cactus magic progression, using existing `itemIce` and `itemCactus` XP records
-- **Give All Fish** adds or tops up 39 supported fish entries to at least five each. Catch one supported fish in-game first so the editor can use its inventory record as a template. [Original contribution](https://github.com/MonteroYou/FarFarWest-SaveEditor-FearFearWest/pull/8)
 - Existing inventory, upgrade, Joker, challenge and preset features
 - FFWT CRC32 checksum validation and recalculation to prevent the corrupted-save rollback fixed in v10
 - Save backups and write verification
